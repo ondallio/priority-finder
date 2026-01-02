@@ -1,26 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f8f8;
+  --foreground: #1a1a1a;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #e5e5e5;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-600: #525252;
+  --gray-700: #404040;
+  --gray-800: #262626;
+  --gray-900: #171717;
+  --accent: #666666;
+  --accent-light: #999999;
+
+  /* V2 Design System: Warm Paper & Ink */
+  --v2-bg-paper: #F9F8F6;      /* 따뜻한 미색 배경 */
+  --v2-bg-card: #FFFFFF;       /* 카드 배경 */
+  --v2-text-ink: #2C2C2C;      /* 먹물색 (본문) */
+  --v2-text-muted: #595959;    /* 연한 먹물색 (부가 정보) */
+  --v2-border-wash: #E5E5E5;   /* 은은한 경계 */
+  --v2-accent-sage: #6B7280;   /* 차분한 강조색 */
+  --v2-shadow-soft: 0 4px 20px rgba(44, 44, 44, 0.03); /* 아주 부드러운 그림자 */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: 'Noto Serif KR', serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Noto Serif KR', serif;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Japanese-inspired minimal design */
+.japanese-container {
+  @apply bg-white border border-gray-200 rounded-none shadow-sm;
+}
+
+.japanese-card {
+  @apply bg-white border border-gray-300 p-6 transition-all duration-300 hover:border-gray-400 hover:shadow-md;
+}
+
+.japanese-button {
+  @apply bg-gray-900 text-white px-6 py-3 border border-gray-900 transition-all duration-300 hover:bg-gray-800 hover:border-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+}
+
+.japanese-button-secondary {
+  @apply bg-white text-gray-900 px-6 py-3 border border-gray-300 transition-all duration-300 hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+}
+
+.japanese-input {
+  @apply w-full px-4 py-3 border border-gray-300 bg-white text-gray-900 placeholder-gray-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent;
+}
+
+.japanese-textarea {
+  @apply w-full px-4 py-3 border border-gray-300 bg-white text-gray-900 placeholder-gray-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-none;
+}
+
+/* Typography */
+.japanese-heading {
+  @apply text-gray-900 font-medium tracking-wide;
+}
+
+.japanese-subheading {
+  @apply text-gray-700 font-normal;
+}
+
+.japanese-body {
+  @apply text-gray-600 leading-relaxed;
+}
+
+.japanese-caption {
+  @apply text-gray-500 text-sm;
+}
+
+/* Layout elements */
+.japanese-divider {
+  @apply border-t border-gray-300 my-8;
+}
+
+.japanese-section {
+  @apply py-12;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Focus states */
+.japanese-focus:focus {
+  @apply ring-2 ring-gray-500 ring-offset-2 outline-none;
+}
+
+/* V2 Component Utilities */
+.v2-wrapper {
+  background-color: var(--v2-bg-paper);
+  color: var(--v2-text-ink);
+  font-family: 'Noto Serif KR', serif;
+}
+
+.v2-conn-sans {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.v2-card {
+  background-color: var(--v2-bg-card);
+  border: 1px solid var(--v2-border-wash);
+  border-radius: 16px;
+  box-shadow: var(--v2-shadow-soft);
+  transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.v2-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(44, 44, 44, 0.06);
+}
+
+.v2-input-chromeless {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+  padding: 0.5rem 0;
+  border-radius: 0;
+}
+
+.v2-input-chromeless:focus {
+  border-bottom-color: var(--v2-border-wash);
+}
+
+.v2-input-chromeless::placeholder {
+  color: #D1D1D1;
+}
+
+.v2-btn-calm {
+  background-color: var(--v2-text-ink);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px; /* Pill shape */
+  font-family: var(--font-geist-sans), sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.v2-btn-calm:hover {
+  background-color: #000000;
+  transform: scale(1.02);
+}
+
+.v2-btn-text {
+  color: var(--v2-text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 0.875rem;
+}
+
+.v2-btn-text:hover {
+  background-color: rgba(0,0,0,0.03);
+  color: var(--v2-text-ink);
 }
