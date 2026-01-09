@@ -15,11 +15,36 @@ function createSupabaseClient(): SupabaseClient | null {
 export const supabase = createSupabaseClient()
 
 // Types
+export interface Category {
+  id: string
+  name: string
+  color: string // hex color
+  icon?: string // optional icon name
+  isDefault?: boolean // 기본 카테고리 여부
+}
+
+// 기본 카테고리들
+export const DEFAULT_CATEGORIES: Category[] = [
+  { id: 'personal', name: '개인', color: '#6366f1', icon: 'User', isDefault: true },
+  { id: 'work', name: '업무', color: '#f59e0b', icon: 'Briefcase', isDefault: true },
+  { id: 'study', name: '학습', color: '#10b981', icon: 'BookOpen', isDefault: true },
+  { id: 'urgent', name: '긴급', color: '#ef4444', icon: 'AlertTriangle', isDefault: true },
+  { id: 'health', name: '건강', color: '#ec4899', icon: 'Heart', isDefault: true },
+]
+
+export interface TaskLog {
+  id: string
+  timestamp: string
+  action: 'created' | 'started' | 'paused' | 'completed' | 'postponed' | 'cancelled' | 'resumed'
+  reason?: string
+  note?: string
+}
+
 export interface Task {
   id: string
   title: string
   description?: string
-  category: 'have_to_do' | 'want_to_do'
+  category: string // 이제 문자열 ID로 참조
   priority_score: number
   importance_score: number
   urgency_score: number
@@ -28,6 +53,12 @@ export interface Task {
   is_one_thing: boolean
   created_at: string
   updated_at: string
+  // 분석 관련
+  analysis_completed?: boolean
+  // 상태 변경 사유
+  status_reason?: string
+  // 일정 관리 로그
+  logs?: TaskLog[]
 }
 
 export interface QuestionSession {

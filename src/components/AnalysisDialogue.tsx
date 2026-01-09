@@ -78,6 +78,7 @@ export default function AnalysisDialogue({
         let cancelled = false
 
         const initializeSession = async () => {
+            console.log('[AnalysisDialogue] initializeSession 시작', { mode, taskId: task.id })
             setDialogueState('questioning')
             setInputValue('')
             setError(null)
@@ -90,23 +91,28 @@ export default function AnalysisDialogue({
             try {
                 if (mode === 'socratic') {
                     // Start Socratic session
+                    console.log('[AnalysisDialogue] Socratic 세션 시작')
                     socraticAgent.startSession(task)
 
                     // Generate first question
+                    console.log('[AnalysisDialogue] 첫 질문 생성 중...')
                     const result = await socraticAgent.generateQuestion({
                         task,
                         previousAnswers: [],
                         questionPhase: 'purpose'
                     })
+                    console.log('[AnalysisDialogue] 질문 생성 결과:', result)
 
                     // cleanup 체크
                     if (cancelled) return
 
                     if (result.success && result.data) {
+                        console.log('[AnalysisDialogue] 질문 설정:', result.data)
                         setCurrentQuestion(result.data)
                         setCurrentPhase(result.data.phase)
                         setPhaseName(getPhaseDisplayName(result.data.phase))
                     } else {
+                        console.error('[AnalysisDialogue] 질문 생성 실패:', result.error)
                         setError('질문 생성에 실패했습니다.')
                     }
                 } else {
@@ -275,12 +281,12 @@ export default function AnalysisDialogue({
                         </div>
                     )}
 
-                    {/* Loading State */}
-                    {isLoading && dialogueState !== 'questioning' && (
+                    {/* Loading State - 초기 로딩 또는 맥킨지 분석 중 */}
+                    {isLoading && !currentQuestion && !error && (
                         <div className="flex flex-col items-center justify-center py-16 space-y-4">
                             <Loader2 className="w-8 h-8 animate-spin text-[#595959]" />
                             <p className="text-[#595959] font-serif italic">
-                                {mode === 'mckinsey' ? '체계적으로 분석 중입니다...' : '생각을 정리하고 있습니다...'}
+                                {mode === 'mckinsey' ? '체계적으로 분석 중입니다...' : '질문을 준비하고 있습니다...'}
                             </p>
                         </div>
                     )}
